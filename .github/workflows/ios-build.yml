@@ -1,0 +1,42 @@
+
+name: iOS Simulator Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    name: Build GuessTheDrawing for iOS Simulator
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.12.0
+          cache: npm
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Generate iOS Project
+        run: npx expo prebuild --platform ios --no-install
+
+      - name: Build iOS Simulator App
+        run: |
+          xcodebuild \
+            -workspace ios/GuessTheDrawing.xcworkspace \
+            -scheme GuessTheDrawing \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload Simulator App
+        uses: actions/upload-artifact@v4
+        with:
+          name: GuessTheDrawing-iOS-Simulator
+          path: build/Build/Products/Debug-iphonesimulator/GuessTheDrawing.app
