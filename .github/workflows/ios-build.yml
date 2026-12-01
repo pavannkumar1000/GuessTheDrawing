@@ -26,7 +26,12 @@ jobs:
         run: npm ci
 
       - name: Generate iOS Project
-        run: npx expo prebuild --platform ios --no-install
+        run: npx expo prebuild --platform ios
+
+      - name: Install CocoaPods
+        run: |
+          cd ios
+          pod install
 
       - name: Find iOS Workspace and Scheme
         id: ios-project
