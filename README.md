@@ -12,32 +12,35 @@ With live drawing synchronization, interactive gameplay, and a virtual coin-base
 
 ### 🔐 Login & Home
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/pavannkumar1000/GuessTheDrawing/main/screenshots/login_page.jpeg" width="250" alt="Login Screen"/>
-  <img src="https://raw.githubusercontent.com/pavannkumar1000/GuessTheDrawing/main/screenshots/home_page.jpeg" width="250" alt="Home Screen"/>
-</p>
+\<p align="center">
+&#x20; \<img src="output_screenshots/login_page.jpg" width="250" alt="Login Screen"/>
+&#x20; \&nbsp;\&nbsp;
+&#x20; \<img src="output_screenshots/home_page.jpg" width="250" alt="Home Screen"/>
+\</p>
 
 ### 🏠 Room Management
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/pavannkumar1000/GuessTheDrawing/main/screenshots/room_creation.jpeg" width="250" alt="Create Room"/>
-  <img src="https://raw.githubusercontent.com/pavannkumar1000/GuessTheDrawing/main/screenshots/room_join.jpeg" width="250" alt="Join Room"/>
-  <img src="https://raw.githubusercontent.com/pavannkumar1000/GuessTheDrawing/main/screenshots/waiting_room.jpeg" width="250" alt="Waiting Room"/>
-</p>
+\<p align="center">
+&#x20; \<img src="output_screenshots/room_creation_page.jpg" width="250" alt="Create Room"/>
+&#x20; \&nbsp;\&nbsp;
+&#x20; \<img src="output_screenshots/join_room.jpg" width="250" alt="Join Room"/>
+&#x20; \&nbsp;\&nbsp;
+&#x20; \<img src="output_screenshots/waiting_page.jpg" width="250" alt="Waiting Room"/>
+\</p>
 
 ### 🎨 Gameplay
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/pavannkumar1000/GuessTheDrawing/main/screenshots/player_drawing.jpeg" width="250" alt="Drawing Screen"/>
-  <img src="https://raw.githubusercontent.com/pavannkumar1000/GuessTheDrawing/main/screenshots/player_guessing.jpeg" width="250" alt="Guessing Screen"/>
-</p>
+\<p align="center">
+&#x20; \<img src="output_screenshots/drawing_page.jpg" width="250" alt="Drawing Screen"/>
+\</p>
 
 ### 🏆 Results & Instructions
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/pavannkumar1000/GuessTheDrawing/main/screenshots/result_page.jpeg" width="250" alt="Results Screen"/>
-  <img src="https://raw.githubusercontent.com/pavannkumar1000/GuessTheDrawing/main/screenshots/instructions_page.jpeg" width="250" alt="Game Instructions"/>
-</p>
+\<p align="center">
+&#x20; \<img src="output_screenshots/result_page.jpg" width="250" alt="Results Screen"/>
+&#x20; \&nbsp;\&nbsp;
+&#x20; \<img src="output_screenshots/rules.jpg" width="250" alt="Game Instructions"/>
+\</p>
 
 ---
 
@@ -109,26 +112,27 @@ With live drawing synchronization, interactive gameplay, and a virtual coin-base
 
 ### Scoring Rules
 
-| Action | Points |
-|---|---:|
-| Correct Guess | +100 |
-| Successful Drawing | +50 |
+| Action             | Points |
+| ------------------ | -----: |
+| Correct Guess      |   +100 |
+| Successful Drawing |    +50 |
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Category | Technologies |
-|---|---|
-| Mobile Development | React Native |
-| Framework | Expo |
-| Navigation | Expo Router |
-| Programming Language | JavaScript (ES6+) |
-| Authentication | Firebase Authentication |
-| Real-Time Database | Firebase Realtime Database |
-| Drawing & Graphics | React Native SVG |
-| Touch Interaction | PanResponder |
-| Session Persistence | AsyncStorage |
+| Category             | Technologies                    |
+| -------------------- | ------------------------------- |
+| Mobile Development   | React Native                    |
+| Framework            | Expo                            |
+| Navigation           | Expo Router                     |
+| Programming Language | JavaScript (ES6+)               |
+| Authentication       | Firebase Authentication         |
+| Real-Time Database   | Firebase Realtime Database      |
+| Drawing & Graphics   | React Native SVG                |
+| Touch Interaction    | PanResponder                    |
+| Session Persistence  | AsyncStorage                    |
+| Build & Deployment   | Expo Application Services (EAS) |
 
 ---
 
@@ -138,10 +142,10 @@ The application follows a service-based architecture with separate responsibilit
 
 ### Main Components
 
-- `app/` – Application screens and navigation.
-- `hooks/` – Authentication and user state management.
-- `services/` – Firebase integration and game-related operations.
-- `utils/` – Game constants and word selection utilities.
+- **Application Screens:** Handle user interactions, navigation, and gameplay interfaces.
+- **Authentication Management:** Handles user sessions and account information.
+- **Firebase Services:** Manage database communication and multiplayer operations.
+- **Game Utilities:** Handle game constants, word selection, and game-related logic.
 
 ### Core Services
 
@@ -179,15 +183,17 @@ This allows multiple players using different devices to participate in the same 
 - **🔐 Secure Coin Transactions:** Implement Firebase Cloud Functions for secure coin transactions and reward validation.
 - **🔄 Player Disconnection Handling:** Improve room management with automatic reconnection and recovery during active matches.
 - **👥 Friends & Social Features:** Add friend lists, invitations, and private multiplayer challenges.
-- **💬 Live Chat & Reactions:** Enable real-time messaging and fun emoji reactions so players can interact while playing.
+- **💬 Live Chat & Reactions:** Enable real-time messaging and emoji reactions so players can interact while playing.
+
+---
 
 ## 📱 Platform Support
 
-| Platform | Status |
-|---|---|
-| Android | APK build available |
-| iOS | Future platform support |
-| Web | Future platform support |
+| Platform | Status                      |
+| -------- | --------------------------- |
+| Android  | APK build available         |
+| iOS      | iOS build not yet available |
+| Web      | Future platform support     |
 
 ---
 
@@ -240,12 +246,16 @@ npx expo start
 
 Scan the QR code using Expo Go or run the application on an Android emulator.
 
+---
+
 ## 📥 Download APK
 
 Experience GuessTheDrawing on your Android device.
 
-<p align="center">
-  <a href="https://expo.dev/accounts/pavannkumar1000/projects/guessthedrawing/builds/fe61bcb9-0993-4fb1-85a1-0806deaf8014">
-    <strong>📲 Download GuessTheDrawing APK</strong>
-  </a>
-</p>
+\<p align="center">   \<a href="[https://expo.dev/accounts/pavannkumar1000/projects/guessthedrawing/builds/fe61bcb9-0993-4fb1-85a1-0806deaf8014](https://expo.dev/accounts/pavannkumar1000/projects/guessthedrawing/builds/fe61bcb9-0993-4fb1-85a1-0806deaf8014)">     \<strong>📲 Download GuessTheDrawing APK\</strong>   \</a> \</p>
+
+---
+
+\<p align="center">
+&#x20; \*\*Built with ❤️ using React Native, Expo & Firebase\*\*
+\</p>

@@ -35,14 +35,16 @@ export const ensureUserProfile = async (user, extraData = {}) => {
     const snapshot = await get(userRef);
 
     if (snapshot.exists()) {
-      const existing = snapshot.val();
+      const existing = snapshot.val() || {};
       const mergedUpdates = {};
-      if (extraData.name && !existing.name) {
-        mergedUpdates.name = extraData.name.trim();
+      const trimmedExtraName = extraData.name ? String(extraData.name).trim() : '';
+
+      if (trimmedExtraName && !existing.name) {
+        mergedUpdates.name = trimmedExtraName;
         mergedUpdates.isNameSet = true;
       }
       if (extraData.username && !existing.username) {
-        mergedUpdates.username = extraData.username;
+        mergedUpdates.username = normalizeUsername(extraData.username);
       }
       if (Object.keys(mergedUpdates).length > 0) {
         await update(userRef, mergedUpdates);
@@ -51,19 +53,22 @@ export const ensureUserProfile = async (user, extraData = {}) => {
       return existing;
     }
 
-    const displayName =
-      (extraData.name && extraData.name.trim()) || `Player_${user.uid.slice(0, 4)}`;
+    const trimmedName = extraData.name ? String(extraData.name).trim() : '';
+    const displayName = trimmedName || `Player_${user.uid.slice(0, 4)}`;
+    const normalizedExtraUsername = extraData.username
+      ? normalizeUsername(extraData.username)
+      : null;
 
     const newProfile = {
       uid: user.uid,
       name: displayName,
-      username: extraData.username || null,
+      username: normalizedExtraUsername,
       coins: INITIAL_COINS,
       gamesPlayed: 0,
       gamesWon: 0,
       totalPoints: 0,
       createdAt: Date.now(),
-      isNameSet: Boolean(extraData.name && extraData.name.trim()),
+      isNameSet: Boolean(trimmedName),
     };
 
     await set(userRef, newProfile);
@@ -96,7 +101,7 @@ export const registerWithUsername = async ({ name, username, password }) => {
 
   const cleanUsername = validateUsername(username);
 
-  if (!password || password.length < 6) {
+  if (!password || String(password).length < 6) {
     throw new Error('Password must be at least 6 characters.');
   }
 
@@ -240,10 +245,11 @@ export const signOutUser = async () => {
 
 // Kept for backward compatibility with existing profile updates
 export const updateUsername = async (uid, newName) => {
+  const trimmed = String(newName || '').trim();
   try {
     await update(ref(db, `users/${uid}`), {
-      name: String(newName || '').trim(),
-      isNameSet: true,
+      name: trimmed,
+      isNameSet: Boolean(trimmed),
     });
   } catch (error) {
     console.error('Error updating username:', error);

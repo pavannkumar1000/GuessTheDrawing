@@ -11,7 +11,11 @@ export default function useAuth() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let isMounted = true;
+
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      if (!isMounted) return;
+
       if (currentUser) {
         setUser(currentUser);
         setLoading(true);
@@ -19,7 +23,9 @@ export default function useAuth() {
           await ensureUserProfile(currentUser);
         } catch (err) {
           console.error('Profile sync error:', err);
-          setLoading(false);
+          if (isMounted) {
+            setLoading(false);
+          }
         }
       } else {
         setUser(null);
@@ -28,7 +34,10 @@ export default function useAuth() {
       }
     });
 
-    return () => unsubscribe();
+    return () => {
+      isMounted = false;
+      unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
@@ -55,7 +64,7 @@ export default function useAuth() {
     );
 
     return () => unsubscribe();
-  }, [user]);
+  }, [user?.uid]);
 
   return { user, profile, loading };
 }

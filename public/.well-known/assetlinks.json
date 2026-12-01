@@ -1,0 +1,15 @@
+
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pavankumar.guessthedrawing",
+      "sha256_cert_fingerprints": [
+        "BE:3C:F7:E4:22:A9:09:C7:85:C0:66:BA:FB:85:A8:74:C1:7C:8C:30:33:61:D0:E3:9E:1B:B3:92:E6:D8:D8:2D"
+      ]
+    }
+  }
+]

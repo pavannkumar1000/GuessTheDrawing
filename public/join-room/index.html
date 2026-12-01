@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join GuessTheDrawing</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #F5F2FF;
+      color: #30264D;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 24px;
+      text-align: center;
+      background: white;
+      border: 1px solid #E8E1F6;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px rgba(48, 38, 77, 0.08);
+    }
+
+    .emoji {
+      font-size: 55px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 25px;
+    }
+
+    p {
+      color: #8B82A8;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .code-box {
+      margin: 24px 0;
+      padding: 18px;
+      border-radius: 16px;
+      background: #F0ECFF;
+    }
+
+    .code-label {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      color: #8B82A8;
+    }
+
+    .room-code {
+      margin-top: 8px;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #7557E8;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: #7557E8;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button.secondary {
+      background: #F0ECFF;
+      color: #7557E8;
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="emoji">🎨</div>
+
+    <h1>GuessTheDrawing</h1>
+
+    <p>Your friend invited you to play a drawing and guessing game!</p>
+
+    <section class="code-box">
+      <div class="code-label">YOUR ROOM CODE</div>
+      <div class="room-code" id="roomCode">------</div>
+    </section>
+
+    <button id="openAppButton">Open GuessTheDrawing</button>
+
+    <button
+      class="secondary"
+      id="copyButton"
+      type="button"
+    >
+      Copy Room Code
+    </button>
+
+    <p class="footer">
+      If the app doesn't open, install it and enter the room code manually.
+    </p>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = (params.get('code') || '').trim().toUpperCase();
+
+    document.getElementById('roomCode').textContent = code || '------';
+
+    const openAppButton = document.getElementById('openAppButton');
+
+    openAppButton.addEventListener('click', () => {
+      if (!code) {
+        alert('Room code is missing.');
+        return;
+      }
+
+      window.location.href =
+        'guessthedrawing://join-room?code=' + encodeURIComponent(code);
+    });
+
+    document.getElementById('copyButton').addEventListener('click', async () => {
+      if (!code) {
+        alert('Room code is missing.');
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(code);
+        document.getElementById('copyButton').textContent = 'Copied!';
+      } catch (error) {
+        alert('Please copy the room code: ' + code);
+      }
+    });
+  </script>
+</body>
+</html>

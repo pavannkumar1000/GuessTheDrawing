@@ -54,3 +54,10 @@ firebase-adminsdk*.json
 # Build files
 *.apk
 *.aab
+
+# Local Firebase cache
+.firebase/
+
+# Local backup files
+app.json.backup
+package.json.backup
