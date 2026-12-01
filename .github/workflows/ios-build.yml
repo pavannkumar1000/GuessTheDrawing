@@ -37,24 +37,40 @@ jobs:
         id: ios-project
         shell: bash
         run: |
-          WORKSPACE=$(find ios -maxdepth 1 -name "*.xcworkspace" -print -quit)
+          WORKSPACE="ios/GuessTheDrawing.xcworkspace"
 
-          if [ -z "$WORKSPACE" ]; then
-            echo "No Xcode workspace found"
-            find ios -maxdepth 2 -type f
+          if [ ! -d "$WORKSPACE" ]; then
+            echo "Xcode workspace not found: $WORKSPACE"
+            find ios -maxdepth 2 -name "*.xcworkspace"
             exit 1
           fi
 
           echo "Workspace: $WORKSPACE"
 
-          SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" 2>/dev/null | sed -n '/Schemes:/,$p' | grep -v 'Schemes:' | grep -v '^$' | head -n 1 | xargs)
+          xcodebuild -list -json -workspace "$WORKSPACE" > schemes.json
+
+          SCHEME=$(python3 -c '
+          import json
+          with open("schemes.json") as f:
+              data = json.load(f)
+          schemes = data.get("workspace", {}).get("schemes", [])
+          print("GuessTheDrawing" if "GuessTheDrawing" in schemes else "")
+          ')
 
           if [ -z "$SCHEME" ]; then
-            echo "No Xcode scheme found"
+            echo "GuessTheDrawing scheme not found."
+            python3 -c '
+          import json
+          with open("schemes.json") as f:
+              data = json.load(f)
+          print("Available schemes:")
+          for scheme in data.get("workspace", {}).get("schemes", []):
+              print(scheme)
+          '
             exit 1
           fi
 
-          echo "Detected scheme: $SCHEME"
+          echo "Selected scheme: $SCHEME"
           echo "workspace=$WORKSPACE" >> "$GITHUB_OUTPUT"
           echo "scheme=$SCHEME" >> "$GITHUB_OUTPUT"
 
@@ -64,12 +80,27 @@ jobs:
             -workspace "${{ steps.ios-project.outputs.workspace }}" \
             -scheme "${{ steps.ios-project.outputs.scheme }}" \
             -configuration Debug \
-            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
+
+      - name: Verify Simulator App
+        run: |
+          APP_PATH="build/Build/Products/Debug-iphonesimulator/GuessTheDrawing.app"
+
+          if [ ! -d "$APP_PATH" ]; then
+            echo "GuessTheDrawing.app was not generated."
+            echo "Available app files:"
+            find build -name "*.app" -type d
+            exit 1
+          fi
+
+          echo "iOS Simulator app generated successfully:"
+          ls -ld "$APP_PATH"
 
       - name: Upload Simulator App
         uses: actions/upload-artifact@v4
         with:
           name: GuessTheDrawing-iOS-Simulator
-          path: build/Build/Products/Debug-iphonesimulator/*.app
+          path: build/Build/Products/Debug-iphonesimulator/GuessTheDrawing.app
+          if-no-files-found: error
