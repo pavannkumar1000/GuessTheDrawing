@@ -12,29 +12,25 @@ With live drawing synchronization, interactive gameplay, and a virtual coin-base
 
 ### 🔐 Login & Home
 
-\<p align="center">   \<img src="output_screenshots/login_page.jpg" width="250" alt="Login Screen"/>   \&nbsp;\&nbsp;   \<img src="output_screenshots/home_page.jpg" width="250" alt="Home Screen"/> \</p>
+| Login Screen | Home Screen |
+|:---:|:---:|
+| ![Login Screen](output_screenshots/login_page.jpg) | ![Home Screen](output_screenshots/home_page.jpg) |
 
 ### 🏠 Room Management
 
-\<p align="center">
-&#x20; \<img src="output_screenshots/room_creation_page.jpg" width="250" alt="Create Room"/>
-&#x20; \&nbsp;\&nbsp;
-&#x20; \<img src="output_screenshots/join_room.jpg" width="250" alt="Join Room"/>
-&#x20; \&nbsp;\&nbsp;
-&#x20; \<img src="output_screenshots/waiting_page.jpg" width="250" alt="Waiting Room"/>
-\</p>
+| Create Room | Join Room | Waiting Room |
+|:---:|:---:|:---:|
+| ![Create Room](output_screenshots/room_creation_page.jpg) | ![Join Room](output_screenshots/join_room.jpg) | ![Waiting Room](output_screenshots/waiting_page.jpg) |
 
 ### 🎨 Gameplay
 
-\<p align="center">   \<img src="output_screenshots/drawing_page.jpg" width="250" alt="Drawing Screen"/> \</p>
+![Drawing Screen](output_screenshots/drawing_page.jpg)
 
 ### 🏆 Results & Instructions
 
-\<p align="center">
-&#x20; \<img src="output_screenshots/result_page.jpg" width="250" alt="Results Screen"/>
-&#x20; \&nbsp;\&nbsp;
-&#x20; \<img src="output_screenshots/rules.jpg" width="250" alt="Game Instructions"/>
-\</p>
+| Results Screen | Game Instructions |
+|:---:|:---:|
+| ![Results Screen](output_screenshots/result_page.jpg) | ![Game Instructions](output_screenshots/rules.jpg) |
 
 ---
 
