@@ -12,11 +12,7 @@ With live drawing synchronization, interactive gameplay, and a virtual coin-base
 
 ### 🔐 Login & Home
 
-\<p align="center">
-&#x20; \<img src="output_screenshots/login_page.jpg" width="250" alt="Login Screen"/>
-&#x20; \&nbsp;\&nbsp;
-&#x20; \<img src="output_screenshots/home_page.jpg" width="250" alt="Home Screen"/>
-\</p>
+\<p align="center">   \<img src="output_screenshots/login_page.jpg" width="250" alt="Login Screen"/>   \&nbsp;\&nbsp;   \<img src="output_screenshots/home_page.jpg" width="250" alt="Home Screen"/> \</p>
 
 ### 🏠 Room Management
 
@@ -30,9 +26,7 @@ With live drawing synchronization, interactive gameplay, and a virtual coin-base
 
 ### 🎨 Gameplay
 
-\<p align="center">
-&#x20; \<img src="output_screenshots/drawing_page.jpg" width="250" alt="Drawing Screen"/>
-\</p>
+\<p align="center">   \<img src="output_screenshots/drawing_page.jpg" width="250" alt="Drawing Screen"/> \</p>
 
 ### 🏆 Results & Instructions
 
