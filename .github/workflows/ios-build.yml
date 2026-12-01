@@ -10,8 +10,7 @@ on:
 jobs:
   build-ios:
     name: Build GuessTheDrawing for iOS Simulator
-    runs-on: macos-latest
-
+    runs-on: macos-15-intel
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
