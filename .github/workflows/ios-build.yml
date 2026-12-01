@@ -3,6 +3,9 @@ name: iOS Simulator Build
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   build-ios:
