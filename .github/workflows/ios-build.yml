@@ -11,6 +11,7 @@ jobs:
   build-ios:
     name: Build GuessTheDrawing for iOS Simulator
     runs-on: macos-15-intel
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -27,11 +28,36 @@ jobs:
       - name: Generate iOS Project
         run: npx expo prebuild --platform ios --no-install
 
+      - name: Find iOS Workspace and Scheme
+        id: ios-project
+        shell: bash
+        run: |
+          WORKSPACE=$(find ios -maxdepth 1 -name "*.xcworkspace" -print -quit)
+
+          if [ -z "$WORKSPACE" ]; then
+            echo "No Xcode workspace found"
+            find ios -maxdepth 2 -type f
+            exit 1
+          fi
+
+          echo "Workspace: $WORKSPACE"
+
+          SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" 2>/dev/null | sed -n '/Schemes:/,$p' | grep -v 'Schemes:' | grep -v '^$' | head -n 1 | xargs)
+
+          if [ -z "$SCHEME" ]; then
+            echo "No Xcode scheme found"
+            exit 1
+          fi
+
+          echo "Detected scheme: $SCHEME"
+          echo "workspace=$WORKSPACE" >> "$GITHUB_OUTPUT"
+          echo "scheme=$SCHEME" >> "$GITHUB_OUTPUT"
+
       - name: Build iOS Simulator App
         run: |
           xcodebuild \
-            -workspace ios/GuessTheDrawing.xcworkspace \
-            -scheme GuessTheDrawing \
+            -workspace "${{ steps.ios-project.outputs.workspace }}" \
+            -scheme "${{ steps.ios-project.outputs.scheme }}" \
             -configuration Debug \
             -sdk iphonesimulator \
             -derivedDataPath build \
@@ -41,4 +67,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GuessTheDrawing-iOS-Simulator
-          path: build/Build/Products/Debug-iphonesimulator/GuessTheDrawing.app
+          path: build/Build/Products/Debug-iphonesimulator/*.app
