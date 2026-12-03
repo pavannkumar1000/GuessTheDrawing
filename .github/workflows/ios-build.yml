@@ -62,8 +62,11 @@ jobs:
           echo "workspace=$WORKSPACE" >> "$GITHUB_OUTPUT"
           echo "scheme=$SCHEME" >> "$GITHUB_OUTPUT"
 
+     
       - name: Build iOS Device App
         run: |
+          set -o pipefail
+
           xcodebuild \
             -workspace "${{ steps.ios-project.outputs.workspace }}" \
             -scheme "${{ steps.ios-project.outputs.scheme }}" \
@@ -72,7 +75,15 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+            CODE_SIGN_IDENTITY="" \
+            2>&1 | tee ios-build.log
+
+      - name: Show Build Errors
+        if: failure()
+        run: |
+          echo "===== ACTUAL BUILD ERRORS ====="
+          grep -n -i -E 'error:|fatal error:|BUILD FAILED' ios-build.log | tail -40 || true
+
 
       - name: Package Unsigned IPA
         run: |
