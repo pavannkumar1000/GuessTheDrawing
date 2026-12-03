@@ -238,14 +238,19 @@ Scan the QR code using Expo Go or run the application on an Android emulator.
 
 ---
 
+
 ## 📥 Download APK
 
 Experience GuessTheDrawing on your Android device.
 
-\<p align="center">   \<a href="[https://expo.dev/accounts/pavannkumar1000/projects/guessthedrawing/builds/fe61bcb9-0993-4fb1-85a1-0806deaf8014](https://expo.dev/accounts/pavannkumar1000/projects/guessthedrawing/builds/fe61bcb9-0993-4fb1-85a1-0806deaf8014)">     \<strong>📲 Download GuessTheDrawing APK\</strong>   \</a> \</p>
+<p align="center">
+  <a href="https://expo.dev/accounts/pavannkumar1000/projects/guessthedrawing/builds/fe61bcb9-0993-4fb1-85a1-0806deaf8014">
+    <strong>📲 Download GuessTheDrawing APK</strong>
+  </a>
+</p>
 
 ---
 
-\<p align="center">
-&#x20; \*\*Built with ❤️ using React Native, Expo & Firebase\*\*
-\</p>
+<p align="center">
+  **Built with ❤️ using React Native, Expo & Firebase**
+</p>
