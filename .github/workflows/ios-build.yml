@@ -1,5 +1,5 @@
 
-name: iOS Simulator Build
+name: iOS Unsigned IPA Build
 
 on:
   workflow_dispatch:
@@ -9,8 +9,8 @@ on:
 
 jobs:
   build-ios:
-    name: Build GuessTheDrawing for iOS Simulator
-    runs-on: macos-15-intel
+    name: Build GuessTheDrawing Unsigned IPA
+    runs-on: macos-15
 
     steps:
       - name: Checkout Repository
@@ -33,19 +33,16 @@ jobs:
           cd ios
           pod install
 
-      - name: Find iOS Workspace and Scheme
+      - name: Find Workspace and Scheme
         id: ios-project
-        shell: bash
         run: |
           WORKSPACE="ios/GuessTheDrawing.xcworkspace"
 
           if [ ! -d "$WORKSPACE" ]; then
-            echo "Xcode workspace not found: $WORKSPACE"
-            find ios -maxdepth 2 -name "*.xcworkspace"
+            echo "Workspace not found"
+            find ios -name "*.xcworkspace"
             exit 1
           fi
-
-          echo "Workspace: $WORKSPACE"
 
           xcodebuild -list -json -workspace "$WORKSPACE" > schemes.json
 
@@ -58,49 +55,45 @@ jobs:
           ')
 
           if [ -z "$SCHEME" ]; then
-            echo "GuessTheDrawing scheme not found."
-            python3 -c '
-          import json
-          with open("schemes.json") as f:
-              data = json.load(f)
-          print("Available schemes:")
-          for scheme in data.get("workspace", {}).get("schemes", []):
-              print(scheme)
-          '
+            echo "GuessTheDrawing scheme not found"
             exit 1
           fi
 
-          echo "Selected scheme: $SCHEME"
           echo "workspace=$WORKSPACE" >> "$GITHUB_OUTPUT"
           echo "scheme=$SCHEME" >> "$GITHUB_OUTPUT"
 
-      - name: Build iOS Simulator App
+      - name: Build iOS Device App
         run: |
           xcodebuild \
             -workspace "${{ steps.ios-project.outputs.workspace }}" \
             -scheme "${{ steps.ios-project.outputs.scheme }}" \
-            -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
 
-      - name: Verify Simulator App
+      - name: Package Unsigned IPA
         run: |
-          APP_PATH="build/Build/Products/Debug-iphonesimulator/GuessTheDrawing.app"
+          APP_PATH="build/Build/Products/Release-iphoneos/GuessTheDrawing.app"
 
           if [ ! -d "$APP_PATH" ]; then
-            echo "GuessTheDrawing.app was not generated."
-            echo "Available app files:"
+            echo "Device app not found"
             find build -name "*.app" -type d
             exit 1
           fi
 
-          echo "iOS Simulator app generated successfully:"
-          ls -ld "$APP_PATH"
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
 
-      - name: Upload Simulator App
+          ditto -c -k --sequesterRsrc --keepParent Payload GuessTheDrawing-unsigned.ipa
+
+          ls -lh GuessTheDrawing-unsigned.ipa
+
+      - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: GuessTheDrawing-iOS-Simulator
-          path: build/Build/Products/Debug-iphonesimulator/GuessTheDrawing.app
+          name: GuessTheDrawing-iOS-Unsigned-IPA
+          path: GuessTheDrawing-unsigned.ipa
           if-no-files-found: error
