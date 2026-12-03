@@ -62,7 +62,6 @@ jobs:
           echo "workspace=$WORKSPACE" >> "$GITHUB_OUTPUT"
           echo "scheme=$SCHEME" >> "$GITHUB_OUTPUT"
 
-     
       - name: Build iOS Device App
         run: |
           set -o pipefail
@@ -78,7 +77,7 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             2>&1 | tee ios-build.log
 
-            - name: Show Build Errors
+      - name: Show Build Errors
         if: failure()
         run: |
           echo "===== EXPO MODULES JSI SCRIPT ERROR ====="
@@ -86,6 +85,14 @@ jobs:
 
           echo "===== PACKAGE DEPENDENCY DETAILS ====="
           sed -n '6185,6235p' ios-build.log
+
+      - name: Upload Build Log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-error-log
+          path: ios-build.log
+          if-no-files-found: ignore
 
       - name: Package Unsigned IPA
         run: |
