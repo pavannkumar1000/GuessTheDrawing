@@ -252,5 +252,5 @@ Experience GuessTheDrawing on your Android device.
 ---
 
 <p align="center">
-  **Built with ❤️ using React Native, Expo & Firebase**
+  <strong>Built with ❤️ using React Native, Expo & Firebase</strong>
 </p>
