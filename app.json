@@ -1,4 +1,3 @@
-
 {
   "expo": {
     "name": "GuessTheDrawing",
@@ -10,7 +9,10 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.pavankumar.guessthedrawing"
+      "bundleIdentifier": "com.pavankumar.guessthedrawing",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.pavankumar.guessthedrawing",
